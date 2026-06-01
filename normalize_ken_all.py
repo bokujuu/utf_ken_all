@@ -22,19 +22,19 @@ except ImportError:
     openpyxl = None  # type: ignore[assignment]
     Workbook = None  # type: ignore[assignment,misc]
 
+# システム取込 CSV の列順（先頭2列は未使用・空）
 SYSTEM_HEADERS = (
+    "",
+    "",
     "コード",
-    "都道府県",
-    "市町村",
-    "街路",
-    "国/地域コード",
-    "タイムゾーン",
     "検索都道府県",
     "市町村検索名",
     "検索街路",
+    "都道府県",
+    "市町村",
+    "街路",
 )
 SYSTEM_SHEET_NAME = "郵便番号"
-COUNTRY_CODE = "JP"
 
 PLACEHOLDER_EXACT = frozenset({"以下に掲載がない場合"})
 PLACEHOLDER_KANA_EXACT = frozenset({"イカニケイサイガナイバアイ"})
@@ -143,15 +143,15 @@ def build_system_rows(
         street_kana = norm_kana_by_zip[zip7]
         rows.append(
             [
-                format_postal_code(zip7),
-                meta.pref,
-                meta.city,
-                street,
-                COUNTRY_CODE,
                 "",
+                "",
+                format_postal_code(zip7),
                 to_halfwidth(meta.pref_kana),
                 to_halfwidth(meta.city_kana),
                 to_halfwidth(street_kana),
+                meta.pref,
+                meta.city,
+                street,
             ]
         )
     return rows
@@ -170,7 +170,6 @@ def export_system_files(
 
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f, lineterminator="\r\n")
-        writer.writerow(SYSTEM_HEADERS)
         writer.writerows(system_rows)
 
     if openpyxl is None or Workbook is None:
