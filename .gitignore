@@ -36,8 +36,9 @@ desktop.ini
 .vscode/
 .idea/
 
-# 画像
+# 画像（docs 配下の README 用図は除く）
 *.png
+!docs/*.png
 *.jpg
 *.jpeg
 *.gif
